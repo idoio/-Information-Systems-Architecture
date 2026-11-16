@@ -16,8 +16,8 @@
 		<ProjectReference Include="..\AnimeFigure.Logic\AnimeFigure.Logic.csproj" />
 		<ProjectReference Include="..\AnimeFigure.Model\AnimeFigure.Model.csproj" />
 		<ProjectReference Include="..\AnimeFigures.Shared\AnimeFigures.Shared.csproj" />
-
 		<ProjectReference Include="..\AnimeFigure.WinForm\AnimeFigure.WinForm.csproj" />
+		<ProjectReference Include="..\AnimeFigure.Console\AnimeFigure.Console.csproj" />
 	</ItemGroup>
 
 </Project>
