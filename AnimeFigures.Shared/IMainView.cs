@@ -1,4 +1,7 @@
-﻿namespace AnimeFigures.Shared
+﻿using System;
+using System.Collections.Generic;
+
+namespace AnimeFigures.Shared
 {
     /// <summary>
     /// Интерфейс главного представления (View).
@@ -34,15 +37,21 @@
         // Presenter вызывает их для отрисовки данных
 
         /// <summary>Отображает список фигурок в таблице</summary>
+        /// <param name="figures">Список DTO-объектов для отображения</param>
         void ShowFigures(List<FigureDto> figures);
 
         /// <summary>Отображает сообщение пользователю</summary>
+        /// <param name="message">Текст сообщения</param>
+        /// <param name="title">Заголовок окна сообщения</param>
+        /// <param name="isError">Флаг ошибки (влияет на иконку/цвет)</param>
         void ShowMessage(string message, string title, bool isError = false);
 
         /// <summary>Отображает результат группировки по производителям</summary>
+        /// <param name="groups">Словарь, где ключ — производитель, значение — список фигурок</param>
         void ShowGroups(Dictionary<string, List<FigureDto>> groups);
 
         /// <summary>Заполняет поля ввода данными выбранной фигурки</summary>
+        /// <param name="figure">DTO-объект с данными для заполнения полей</param>
         void FillFields(FigureDto figure);
 
         /// <summary>Очищает поля ввода</summary>

@@ -11,6 +11,9 @@ namespace AnimeFigures.Presenter
     /// </summary>
     public static class CompositionRoot
     {
+        /// <summary>
+        /// IoC-контейнер Ninject для управления зависимостями
+        /// </summary>
         private static IKernel _kernel;
 
         /// <summary>

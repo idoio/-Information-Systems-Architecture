@@ -1,5 +1,6 @@
 ﻿using AnimeFigures.Logic;
 using AnimeFigures.Shared;
+using System;
 
 namespace AnimeFigures.Presenter
 {
@@ -8,7 +9,7 @@ namespace AnimeFigures.Presenter
     /// вызывает бизнес-логику через интерфейс IFigureLogic (фасад)
     /// и перерисовывает View через интерфейс IMainView.
     /// </summary>
-    public class MainPresenter: IDisposable
+    public class MainPresenter : IDisposable
     {
         private readonly IMainView _view;
         private readonly IFigureLogic _logic;
@@ -23,7 +24,6 @@ namespace AnimeFigures.Presenter
             _view = view;
             _logic = logic;
 
-            // Подписка на события View (View - Presenter)
             _view.CreateRequested += OnCreateRequested;
             _view.UpdateRequested += OnUpdateRequested;
             _view.DeleteRequested += OnDeleteRequested;
@@ -32,26 +32,22 @@ namespace AnimeFigures.Presenter
             _view.FilterByScaleRequested += OnFilterByScaleRequested;
             _view.SelectionChanged += OnSelectionChanged;
 
-            // Подписка на событие Model (Model - Presenter)
             _logic.FiguresChanged += OnModelFiguresChanged;
 
-            // Начальная загрузка: тестовые данные + первичная отрисовка
             _logic.AddDefaultFigures();
             RefreshFigures();
         }
 
-        // Обработчики событий View
-
         /// <summary>
         /// Обрабатывает запрос на создание фигурки
         /// </summary>
+        /// <param name="dto">Данные новой фигурки</param>
         private void OnCreateRequested(FigureDto dto)
         {
             try
             {
                 var figure = _logic.CreateFigure(dto.Name, dto.Character, dto.Anime,
                     dto.Manufacturer, dto.Price, dto.Scale, dto.Height, dto.ReleaseDate, dto.InStock);
-
                 _view.ClearFields();
                 _view.ShowMessage($"Фигурка добавлена с ID: {figure.Id}", "Успех");
             }
@@ -64,13 +60,14 @@ namespace AnimeFigures.Presenter
         /// <summary>
         /// Обрабатывает запрос на обновление фигурки
         /// </summary>
+        /// <param name="id">ID обновляемой фигурки</param>
+        /// <param name="dto">Новые данные фигурки</param>
         private void OnUpdateRequested(int id, FigureDto dto)
         {
             try
             {
                 bool success = _logic.UpdateFigure(id, dto.Name, dto.Character, dto.Anime,
                     dto.Manufacturer, dto.Price, dto.Scale, dto.Height, dto.ReleaseDate, dto.InStock);
-
                 _view.ShowMessage(
                     success ? "Данные обновлены!" : "Фигурка не найдена.",
                     success ? "Успех" : "Внимание",
@@ -85,6 +82,7 @@ namespace AnimeFigures.Presenter
         /// <summary>
         /// Обрабатывает запрос на удаление фигурки
         /// </summary>
+        /// <param name="id">ID удаляемой фигурки</param>
         private void OnDeleteRequested(int id)
         {
             try
@@ -131,6 +129,7 @@ namespace AnimeFigures.Presenter
         /// <summary>
         /// Обрабатывает запрос на фильтрацию по масштабу
         /// </summary>
+        /// <param name="scale">Масштаб для фильтрации</param>
         private void OnFilterByScaleRequested(string scale)
         {
             try
@@ -153,6 +152,7 @@ namespace AnimeFigures.Presenter
         /// <summary>
         /// Обрабатывает выбор фигурки в таблице: заполняет поля ввода
         /// </summary>
+        /// <param name="id">ID выбранной фигурки (или null)</param>
         private void OnSelectionChanged(int? id)
         {
             if (id == null) return;
@@ -161,8 +161,6 @@ namespace AnimeFigures.Presenter
             if (figure != null)
                 _view.FillFields(FigureMapper.ToDto(figure));
         }
-
-        // Обработчик события Model
 
         /// <summary>
         /// Реагирует на изменение данных в Model: перерисовывает View.

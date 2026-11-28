@@ -42,6 +42,16 @@ namespace AnimeFigures.Logic
         /// <summary>
         /// Обновляет данные существующей фигурки
         /// </summary>
+        /// <param name="id">ID фигурки для обновления</param>
+        /// <param name="name">Новое название</param>
+        /// <param name="character">Новый персонаж</param>
+        /// <param name="anime">Новое аниме</param>
+        /// <param name="manufacturer">Новый производитель</param>
+        /// <param name="price">Новая цена</param>
+        /// <param name="scale">Новый масштаб</param>
+        /// <param name="height">Новая высота</param>
+        /// <param name="releaseDate">Новая дата выхода</param>
+        /// <param name="inStock">Новое количество на складе</param>
         /// <returns>True, если обновление успешно</returns>
         bool UpdateFigure(int id, string name, string character, string anime,
                           string manufacturer, decimal price, string scale,
@@ -62,7 +72,7 @@ namespace AnimeFigures.Logic
         /// <summary>
         /// Группирует фигурки по производителю
         /// </summary>
-        /// <returns>Словарь: производитель → список фигурок</returns>
+        /// <returns>Словарь: производитель - список фигурок</returns>
         Dictionary<string, List<Figure>> GroupByManufacturer();
 
         /// <summary>

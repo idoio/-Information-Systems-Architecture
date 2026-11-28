@@ -16,7 +16,7 @@ namespace AnimeFigures.Presenter
         [STAThread]
         static void Main()
         {
-            Console.WriteLine("=== МАГАЗИН АНИМЕ-ФИГУРОК ===");
+            Console.WriteLine("МАГАЗИН АНИМЕ-ФИГУРОК");
             Console.WriteLine("Выберите интерфейс для запуска:");
             Console.WriteLine("1. Windows Forms");
             Console.WriteLine("2. Консоль");

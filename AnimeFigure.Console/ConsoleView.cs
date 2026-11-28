@@ -108,7 +108,7 @@ namespace AnimeFigures.ConsoleApp
         /// </summary>
         private void ShowMenu()
         {
-            Console.WriteLine("=== МАГАЗИН АНИМЕ-ФИГУРОК (КОНСОЛЬ) ===");
+            Console.WriteLine("МАГАЗИН АНИМЕ-ФИГУРОК (КОНСОЛЬ)");
             Console.WriteLine("1. Добавить фигурку");
             Console.WriteLine("2. Обновить фигурку по ID");
             Console.WriteLine("3. Удалить фигурку по ID");

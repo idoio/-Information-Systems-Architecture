@@ -5,12 +5,19 @@ using Ninject.Modules;
 namespace AnimeFigures.Logic
 {
     /// <summary>
-    /// Модуль конфигурации Ninject для регистрации зависимостей
+    /// Модуль конфигурации Ninject для регистрации зависимостей (DI)
     /// </summary>
     public class SimpleConfigModule : NinjectModule
     {
+        /// <summary>
+        /// Переключатель сценариев работы с БД. 
+        /// true — используем Dapper, false — используем Entity Framework
+        /// </summary>
         private const bool UseDapper = true;
 
+        /// <summary>
+        /// Метод загрузки конфигурации зависимостей (связывание интерфейсов с реализациями)
+        /// </summary>
         public override void Load()
         {
             // Регистрируем репозиторий
