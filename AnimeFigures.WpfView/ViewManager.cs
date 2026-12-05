@@ -5,42 +5,49 @@ namespace AnimeFigures.WpfView
     /// <summary>
     /// Менеджер представлений. Хранит явно зарегистрированные фабрики окон
     /// и отслеживает открытые представления.
-    /// Соответствие ViewModel и View задаётся кодом на этапе компиляции:
+    /// Ключами словарей служат сами экземпляры ViewModel, поэтому соответствие
+    /// ViewModel и View задаётся кодом на этапе компиляции:
     /// рефлексия и создание объектов по имени типа не используются.
     /// </summary>
     public class ViewManager : IViewManager
     {
-        private readonly Dictionary<Type, Func<IView>> _factories = new();
+        private readonly Dictionary<IViewModel, Func<IView>> _factories = new();
         private readonly Dictionary<IViewModel, IView> _openViews = new();
 
         /// <summary>
-        /// Регистрирует фабрику представления для указанного типа ViewModel
+        /// Регистрирует фабрику представления для конкретного экземпляра ViewModel
         /// </summary>
-        /// <typeparam name="TViewModel">Тип ViewModel</typeparam>
+        /// <param name="viewModel">Экземпляр ViewModel, для которой регистрируется окно</param>
         /// <param name="viewFactory">Фабрика окна, например () => new MainView()</param>
-        public void Register<TViewModel>(Func<IView> viewFactory) where TViewModel : IViewModel
+        public void Register(IViewModel viewModel, Func<IView> viewFactory)
         {
-            _factories[typeof(TViewModel)] = viewFactory;
+            if (viewModel is null)
+                throw new ArgumentNullException(nameof(viewModel));
+            if (viewFactory is null)
+                throw new ArgumentNullException(nameof(viewFactory));
+
+            _factories[viewModel] = viewFactory;
         }
 
         /// <summary>
         /// Создаёт представление для указанной ViewModel, передаёт ей контекст данных
-        /// и отображает окно
+        /// и отображает окно. Повторный вызов для уже открытой ViewModel игнорируется
         /// </summary>
-        /// <typeparam name="TViewModel">Тип ViewModel, для которой зарегистрировано представление</typeparam>
-        /// <param name="viewModel">Экземпляр ViewModel</param>
-        public void Show<TViewModel>(TViewModel viewModel) where TViewModel : IViewModel
+        /// <param name="viewModel">Экземпляр ViewModel, для которой зарегистрировано представление</param>
+        public void Show(IViewModel viewModel)
         {
+            if (viewModel is null)
+                throw new ArgumentNullException(nameof(viewModel));
+
             if (_openViews.ContainsKey(viewModel))
                 return;
 
-            if (!_factories.TryGetValue(typeof(TViewModel), out var factory))
+            if (!_factories.TryGetValue(viewModel, out var factory))
                 throw new InvalidOperationException(
-                    $"Для ViewModel {typeof(TViewModel).Name} не зарегистрировано представление.");
+                    $"Для ViewModel {viewModel} не зарегистрировано представление.");
 
             IView view = factory();
             view.SetDataContext(viewModel);
-
             _openViews[viewModel] = view;
             view.Show();
         }
@@ -51,6 +58,9 @@ namespace AnimeFigures.WpfView
         /// <param name="viewModel">Экземпляр ViewModel, чьё окно нужно закрыть</param>
         public void Close(IViewModel viewModel)
         {
+            if (viewModel is null)
+                throw new ArgumentNullException(nameof(viewModel));
+
             if (!_openViews.Remove(viewModel, out var view))
                 return;
 

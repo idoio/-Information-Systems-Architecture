@@ -40,7 +40,7 @@ namespace AnimeFigures.ViewModel
                 return;
 
             _activeViewModels.Add(_mainViewModel);
-            _viewManager.Show<MainViewModel>(_mainViewModel);
+            _viewManager.Show(_mainViewModel);
         }
 
         /// <summary>

@@ -32,21 +32,26 @@ namespace AnimeFigures.WpfView
             // 2. Менеджер представлений создаётся здесь — только View знает о окнах WPF
             var viewManager = new ViewManager();
 
-            // 3. Явное соответствие ViewModel → View.
-            //    Лямбда с прямым вызовом конструктора: типы проверяются компилятором.
-            viewManager.Register<MainViewModel>(() => new MainView());
-
-            // 4. Регистрируем готовый экземпляр как реализацию абстракции из Shared
+            // 3. Регистрируем готовый менеджер как реализацию абстракции из Shared
             _kernel.Bind<IViewManager>().ToConstant(viewManager);
 
-            // 5. ViewModel регистрируется в контейнере: создастся ПЕРВОЙ, до окна
+            // 4. ViewModel и менеджер регистрируются в контейнере как singleton
             _kernel.Bind<MainViewModel>().ToSelf().InSingletonScope();
             _kernel.Bind<ViewModelManager>().ToSelf().InSingletonScope();
 
-            // 6. Разрешаем граф: Repository → Services → FigureLogic → MainViewModel → ViewModelManager
+            // 5. Достаём из контейнера готовый экземпляр ViewModel.
+            //    Благодаря InSingletonScope это тот же объект,
+            //    который позже получит ViewModelManager через инъекцию.
+            var mainViewModel = _kernel.Get<MainViewModel>();
+
+            // 6. Явное соответствие экземпляр ViewModel → View.
+            //    Лямбда с прямым вызовом конструктора: типы проверяются компилятором.
+            viewManager.Register(mainViewModel, () => new MainView());
+
+            // 7. Разрешаем граф: Repository → Services → FigureLogic → MainViewModel → ViewModelManager
             _viewModelManager = _kernel.Get<ViewModelManager>();
 
-            // 7. ViewModelFirst: ViewModel уже готова и просит показать себя
+            // 8. ViewModelFirst: ViewModel уже готова и просит показать себя
             _viewModelManager.ShowMain();
         }
 
@@ -59,7 +64,6 @@ namespace AnimeFigures.WpfView
         {
             _viewModelManager?.Shutdown();
             _kernel?.Dispose();
-
             base.OnExit(e);
         }
     }
