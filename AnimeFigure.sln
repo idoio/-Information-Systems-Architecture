@@ -29,6 +29,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AnimeFigures.Shared", "Anim
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AnimeFigures.Presenter", "AnimeFigures.Presenter\AnimeFigures.Presenter.csproj", "{7C777B62-CFE5-41DC-8049-CA8ACEB22AB5}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AnimeFigures.ViewModel", "AnimeFigures.ViewModel\AnimeFigures.ViewModel.csproj", "{ECE16B9D-2190-4AFA-924D-AECA09A5DB1A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AnimeFigures.WpfView", "AnimeFigures.WpfView\AnimeFigures.WpfView.csproj", "{CD3AE010-FD4A-4927-8827-671F67BF4E9A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -63,6 +67,14 @@ Global
 		{7C777B62-CFE5-41DC-8049-CA8ACEB22AB5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7C777B62-CFE5-41DC-8049-CA8ACEB22AB5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7C777B62-CFE5-41DC-8049-CA8ACEB22AB5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ECE16B9D-2190-4AFA-924D-AECA09A5DB1A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ECE16B9D-2190-4AFA-924D-AECA09A5DB1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ECE16B9D-2190-4AFA-924D-AECA09A5DB1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ECE16B9D-2190-4AFA-924D-AECA09A5DB1A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CD3AE010-FD4A-4927-8827-671F67BF4E9A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CD3AE010-FD4A-4927-8827-671F67BF4E9A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CD3AE010-FD4A-4927-8827-671F67BF4E9A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CD3AE010-FD4A-4927-8827-671F67BF4E9A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

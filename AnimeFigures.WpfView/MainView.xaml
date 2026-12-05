@@ -1,0 +1,134 @@
+﻿<local:ViewBase x:Class="AnimeFigures.WpfView.MainView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:AnimeFigures.WpfView"
+        Title="Магазин аниме-фигурок — MVVM"
+        Height="680" Width="1050"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== Фильтрация ===== -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Масштаб:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBox Width="130" Margin="0,0,8,0"
+                     Text="{Binding ScaleFilter, UpdateSourceTrigger=PropertyChanged}"/>
+            <Button Content="Фильтровать" Width="110" Margin="0,0,6,0"
+                    Command="{Binding FilterCommand}"/>
+            <Button Content="Показать все" Width="120" Margin="0,0,6,0"
+                    Command="{Binding ShowAllCommand}"/>
+            <Button Content="По производителям" Width="160"
+                    Command="{Binding GroupCommand}"/>
+        </StackPanel>
+
+        <!-- ===== Таблица + панель редактирования ===== -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <DataGrid Grid.Column="0"
+                      ItemsSource="{Binding Figures}"
+                      SelectedItem="{Binding SelectedFigure}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      CanUserAddRows="False"
+                      GridLinesVisibility="Horizontal">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="45"/>
+                    <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTextColumn Header="Персонаж" Binding="{Binding Character}" Width="*"/>
+                    <DataGridTextColumn Header="Аниме" Binding="{Binding Anime}" Width="*"/>
+                    <DataGridTextColumn Header="Производитель" Binding="{Binding Manufacturer}" Width="*"/>
+                    <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat=N0}" Width="80"/>
+                    <DataGridTextColumn Header="Масштаб" Binding="{Binding Scale}" Width="85"/>
+                    <DataGridTextColumn Header="Высота" Binding="{Binding Height, StringFormat=N1}" Width="70"/>
+                    <DataGridTextColumn Header="Дата выхода" Binding="{Binding ReleaseDate, StringFormat=dd.MM.yyyy}" Width="100"/>
+                    <DataGridTextColumn Header="Склад" Binding="{Binding InStock}" Width="60"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="180"/>
+                </Grid.RowDefinitions>
+
+                <!-- Поля ввода -->
+                <StackPanel Grid.Row="0">
+                    <TextBlock Text="Данные фигурки" FontWeight="Bold" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Название:"/>
+                    <TextBox Margin="0,0,0,5"
+                             Text="{Binding EditingFigure.Name, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <TextBlock Text="Персонаж:"/>
+                    <TextBox Margin="0,0,0,5"
+                             Text="{Binding EditingFigure.Character, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <TextBlock Text="Аниме:"/>
+                    <TextBox Margin="0,0,0,5"
+                             Text="{Binding EditingFigure.Anime, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <TextBlock Text="Производитель:"/>
+                    <TextBox Margin="0,0,0,5"
+                             Text="{Binding EditingFigure.Manufacturer, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <TextBlock Text="Цена:"/>
+                    <TextBox Margin="0,0,0,5"
+                             Text="{Binding EditingFigure.Price, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <TextBlock Text="Масштаб (1/4, 1/7, Nendoroid...):"/>
+                    <TextBox Margin="0,0,0,5"
+                             Text="{Binding EditingFigure.Scale, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <TextBlock Text="Высота, см:"/>
+                    <TextBox Margin="0,0,0,5"
+                             Text="{Binding EditingFigure.Height, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <TextBlock Text="Дата выхода:"/>
+                    <DatePicker Margin="0,0,0,5"
+                                SelectedDate="{Binding EditingFigure.ReleaseDate, Mode=TwoWay}"/>
+
+                    <TextBlock Text="Количество на складе:"/>
+                    <TextBox Margin="0,0,0,8"
+                             Text="{Binding EditingFigure.InStock, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <UniformGrid Columns="2" Rows="2">
+                        <Button Content="Добавить" Margin="0,0,4,4" Height="28"
+                                Command="{Binding CreateCommand}"/>
+                        <Button Content="Обновить" Margin="4,0,0,4" Height="28"
+                                Command="{Binding UpdateCommand}"/>
+                        <Button Content="Удалить" Margin="0,4,4,0" Height="28"
+                                Command="{Binding DeleteCommand}"/>
+                        <Button Content="Очистить" Margin="4,4,0,0" Height="28"
+                                Command="{Binding ClearCommand}"/>
+                    </UniformGrid>
+                </StackPanel>
+
+                <!-- Отчёт группировки -->
+                <TextBox Grid.Row="1" Margin="0,10,0,0"
+                         Text="{Binding GroupsReport, Mode=OneWay}"
+                         IsReadOnly="True"
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"
+                         FontFamily="Consolas"/>
+            </Grid>
+        </Grid>
+
+        <!-- ===== Строка состояния (вместо MessageBox) ===== -->
+        <StatusBar Grid.Row="2" Margin="0,10,0,0">
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusMessage}"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</local:ViewBase>
