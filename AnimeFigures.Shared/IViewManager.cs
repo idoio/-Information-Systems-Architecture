@@ -1,28 +1,25 @@
 ﻿namespace AnimeFigures.Shared
 {
     /// <summary>
-    /// Контракт менеджера представлений: регистрация фабрик окон,
-    /// отображение и закрытие представлений
+    /// Менеджер представлений. По запросу ViewModel создаёт и показывает
+    /// соответствующее представление (подход ViewModelFirst).
+    /// Интерфейс находится в Shared, чтобы слой ViewModel не ссылался на сборку View.
     /// </summary>
     public interface IViewManager
     {
         /// <summary>
-        /// Регистрирует фабрику представления для конкретного экземпляра ViewModel
+        /// Показывает представление для указанной ViewModel.
+        /// Конкретное окно выбирается в слое View по экземпляру ViewModel —
+        /// без рефлексии и без реестра типов.
         /// </summary>
-        /// <param name="viewModel">Экземпляр ViewModel, для которой регистрируется окно</param>
-        /// <param name="viewFactory">Фабрика окна, например () => new MainView()</param>
-        void Register(IViewModel viewModel, IView view);
-
-        /// <summary>
-        /// Создаёт и отображает представление для зарегистрированной ViewModel
-        /// </summary>
-        /// <param name="viewModel">Экземпляр ViewModel, для которой зарегистрировано представление</param>
+        /// <param name="viewModel">Экземпляр ViewModel</param>
         void Show(IViewModel viewModel);
 
         /// <summary>
-        /// Закрывает представление, связанное с указанной ViewModel
+        /// Закрывает представление, связанное с указанной ViewModel.
+        /// Поиск идёт по ссылке на экземпляр, поэтому тип не требуется.
         /// </summary>
-        /// <param name="viewModel">Экземпляр ViewModel, чьё окно нужно закрыть</param>
+        /// <param name="viewModel">Экземпляр ViewModel, чьё представление нужно закрыть</param>
         void Close(IViewModel viewModel);
     }
 }
