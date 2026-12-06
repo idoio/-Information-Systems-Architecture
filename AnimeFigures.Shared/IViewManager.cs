@@ -11,7 +11,7 @@
         /// </summary>
         /// <param name="viewModel">Экземпляр ViewModel, для которой регистрируется окно</param>
         /// <param name="viewFactory">Фабрика окна, например () => new MainView()</param>
-        void Register(IViewModel viewModel, Func<IView> viewFactory);
+        void Register(IViewModel viewModel, IView view);
 
         /// <summary>
         /// Создаёт и отображает представление для зарегистрированной ViewModel

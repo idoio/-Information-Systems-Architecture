@@ -46,7 +46,7 @@ namespace AnimeFigures.WpfView
 
             // 6. Явное соответствие экземпляр ViewModel → View.
             //    Лямбда с прямым вызовом конструктора: типы проверяются компилятором.
-            viewManager.Register(mainViewModel, () => new MainView());
+            viewManager.Register(mainViewModel, new MainView());
 
             // 7. Разрешаем граф: Repository → Services → FigureLogic → MainViewModel → ViewModelManager
             _viewModelManager = _kernel.Get<ViewModelManager>();
