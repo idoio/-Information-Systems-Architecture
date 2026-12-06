@@ -1,70 +1,43 @@
 ﻿using AnimeFigures.Shared;
 
-namespace AnimeFigures.WpfView
+public class ViewManager : IViewManager
 {
+    private readonly Dictionary<IViewModel, IView> _openViews = new();
+
     /// <summary>
-    /// Менеджер представлений. Хранит явно зарегистрированные фабрики окон
-    /// и отслеживает открытые представления.
-    /// Ключами словарей служат сами экземпляры ViewModel, поэтому соответствие
-    /// ViewModel и View задаётся кодом на этапе компиляции:
-    /// рефлексия и создание объектов по имени типа не используются.
+    /// Регистрирует представление для конкретного экземпляра ViewModel
     /// </summary>
-    public class ViewManager : IViewManager
+    /// <param name="viewModel">Экземпляр ViewModel</param>
+    /// <param name="view">Окно, созданное в точке сборки</param>
+    public void Register(IViewModel viewModel, IView view)
     {
-        private readonly Dictionary<IViewModel, Func<IView>> _factories = new();
-        private readonly Dictionary<IViewModel, IView> _openViews = new();
+        if (viewModel is null) throw new ArgumentNullException(nameof(viewModel));
+        if (view is null) throw new ArgumentNullException(nameof(view));
+        _openViews[viewModel] = view;
+    }
 
-        /// <summary>
-        /// Регистрирует фабрику представления для конкретного экземпляра ViewModel
-        /// </summary>
-        /// <param name="viewModel">Экземпляр ViewModel, для которой регистрируется окно</param>
-        /// <param name="viewFactory">Фабрика окна, например () => new MainView()</param>
-        public void Register(IViewModel viewModel, Func<IView> viewFactory)
-        {
-            if (viewModel is null)
-                throw new ArgumentNullException(nameof(viewModel));
-            if (viewFactory is null)
-                throw new ArgumentNullException(nameof(viewFactory));
+    /// <summary>
+    /// Передаёт ViewModel в контекст данных и отображает зарегистрированное окно
+    /// </summary>
+    /// <param name="viewModel">Экземпляр ViewModel, чьё окно нужно показать</param>
+    public void Show(IViewModel viewModel)
+    {
+        if (viewModel is null) throw new ArgumentNullException(nameof(viewModel));
+        if (!_openViews.TryGetValue(viewModel, out var view))
+            throw new InvalidOperationException(
+                $"Для ViewModel {viewModel} не зарегистрировано представление.");
+        view.SetDataContext(viewModel);
+        view.Show();
+    }
 
-            _factories[viewModel] = viewFactory;
-        }
-
-        /// <summary>
-        /// Создаёт представление для указанной ViewModel, передаёт ей контекст данных
-        /// и отображает окно. Повторный вызов для уже открытой ViewModel игнорируется
-        /// </summary>
-        /// <param name="viewModel">Экземпляр ViewModel, для которой зарегистрировано представление</param>
-        public void Show(IViewModel viewModel)
-        {
-            if (viewModel is null)
-                throw new ArgumentNullException(nameof(viewModel));
-
-            if (_openViews.ContainsKey(viewModel))
-                return;
-
-            if (!_factories.TryGetValue(viewModel, out var factory))
-                throw new InvalidOperationException(
-                    $"Для ViewModel {viewModel} не зарегистрировано представление.");
-
-            IView view = factory();
-            view.SetDataContext(viewModel);
-            _openViews[viewModel] = view;
-            view.Show();
-        }
-
-        /// <summary>
-        /// Закрывает представление, связанное с указанной ViewModel
-        /// </summary>
-        /// <param name="viewModel">Экземпляр ViewModel, чьё окно нужно закрыть</param>
-        public void Close(IViewModel viewModel)
-        {
-            if (viewModel is null)
-                throw new ArgumentNullException(nameof(viewModel));
-
-            if (!_openViews.Remove(viewModel, out var view))
-                return;
-
-            view.Close();
-        }
+    /// <summary>
+    /// Закрывает представление и удаляет пару из словаря
+    /// </summary>
+    /// <param name="viewModel">Экземпляр ViewModel, чьё окно нужно закрыть</param>
+    public void Close(IViewModel viewModel)
+    {
+        if (viewModel is null) throw new ArgumentNullException(nameof(viewModel));
+        if (!_openViews.Remove(viewModel, out var view)) return;
+        view.Close();
     }
 }
